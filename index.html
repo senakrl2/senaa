@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benim Dünyam</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Caveat:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE dreamy, personal, a little poetic; grown-up but sweet
+   IDEA a Pinterest mood board that grew into a home: pinned cards, handwritten notes, each room its own colour
+   PICTURE a masonry inspiration board of illustrated still lifes, quote cards and palette cards, each swappable for her own photo
+   COLOUR one whisper-soft tone per section: peach, butter, lilac, sage, blush, sky; soft plum ink
+   TYPE Cormorant Garamond italic for titles, Caveat for handwritten notes, DM Sans for text
+   LAYOUT hero with title left and a small pinned collage right; board in 3 masonry columns (2 at 720px, 2 narrow on phone); rooms below as full-width bands */
+:root{color-scheme:light dark;
+--ink:light-dark(#574350,#f4e9ef);--soft:light-dark(#9a8592,#bba7b3);--card:light-dark(#ffffff,#2a2228);--line:light-dark(#00000012,#ffffff14);
+--peach:light-dark(#fef5f0,#2a211e);--butter:light-dark(#fefaee,#28251d);--lilac:light-dark(#f8f5fd,#231f2a);--sage:light-dark(#f3f7f1,#1e231f);--blush:light-dark(#fef4f6,#2a2024);--sky:light-dark(#f2f7fb,#1d2228);--base:light-dark(#fffdfc,#1c1719);
+--rose:light-dark(#e2a6b6,#eaa9ba);--hand:light-dark(#c48599,#efb3c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.65 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-style:italic;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(58px,9vw,112px)}
+h2{font-size:clamp(40px,5vw,60px)}
+h3{font-size:26px}
+p{margin:.5em 0}
+a{color:inherit}
+.hand{font-family:Caveat,cursive;color:var(--hand);font-size:24px;line-height:1.2}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.w{max-width:1180px;margin:0 auto}
+.note{font-size:13px;color:var(--soft)}
+.ln{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--base) 88%,transparent);backdrop-filter:blur(10px)}
+nav .w{display:flex;align-items:center;gap:8px 18px;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .b{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:26px;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav .b svg{width:22px;height:22px;color:var(--rose)}
+nav .l{display:flex;gap:2px;overflow-x:auto}
+nav .l a{flex:none;text-decoration:none;font-size:14px;padding:9px 12px;border-radius:99px;color:var(--soft)}
+nav .l a:hover,nav .l a:focus-visible{background:var(--c,var(--blush));color:var(--ink);outline:none}
+/* hero */
+.hero{background:linear-gradient(160deg,var(--peach),var(--blush) 55%,var(--lilac))}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero p.lead{font-family:"Cormorant Garamond",serif;font-size:clamp(22px,2.2vw,27px);line-height:1.4;max-width:30ch;margin:22px 0 0}
+.now{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.now span{background:var(--card);border-radius:99px;padding:8px 16px;font-size:14px;box-shadow:0 1px 0 var(--line)}
+.now b{font-weight:500;color:var(--hand)}
+.collage{position:relative;height:clamp(340px,38vw,460px)}
+.collage .pin{position:absolute;background:#fff;padding:10px 10px 34px;box-shadow:0 10px 30px -12px #4a344255}
+.collage .pin svg,.collage .pin img{display:block;width:100%;height:100%;object-fit:cover}
+.collage .pin .hand{position:absolute;left:0;right:0;bottom:4px;text-align:center;font-size:20px;color:#8a5a6c}
+.collage .tape{position:absolute;top:-10px;left:50%;width:64px;height:20px;margin-left:-32px;background:#f6d6dccc;transform:rotate(-3deg)}
+/* board */
+.board{columns:3 260px;column-gap:18px}
+.tile{break-inside:avoid;margin:0 0 18px;background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 1px 0 var(--line),0 12px 30px -22px #4a344228;position:relative}
+.tile .im{position:relative;display:block;width:100%;border:0;padding:0;background:none;cursor:pointer}
+.tile .im svg,.tile .im img{display:block;width:100%;height:auto}
+.tile .im img{aspect-ratio:var(--ar);object-fit:cover}
+.tile .im:focus-visible{outline:2px solid var(--rose);outline-offset:-4px}
+.tile .swap{position:absolute;right:10px;top:10px;font-size:12px;background:#ffffffd9;color:#4a3442;border-radius:99px;padding:4px 10px;opacity:0;transition:opacity .2s}
+.tile:hover .swap,.tile .im:focus-visible .swap{opacity:1}
+.tile figcaption{padding:10px 14px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tile figcaption .hand{font-size:22px}
+.tile figcaption small{color:var(--soft);font-size:12px;white-space:nowrap}
+.board-ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+button,.btn{font:500 14px "DM Sans",sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 18px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover{background:var(--blush)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 24px;margin-bottom:32px}
+.sh .hand{grid-column:1/-1;margin-bottom:-6px}
+.sh svg{width:70px;height:70px;color:var(--rose)}
+/* books */
+.books{background:var(--butter)}
+.shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.book .cv{aspect-ratio:2/3;border-radius:4px 10px 10px 4px;padding:18px 14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 8px 0 0 #00000010,0 12px 24px -16px #4a344260;color:#4a3442}
+.book .cv b{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:22px;line-height:1.1}
+.book .cv small{font-size:12px;opacity:.8}
+.book .hand{font-size:21px;margin-top:10px;display:block}
+.book .st{font-size:12px;color:var(--soft)}
+/* music */
+.music{background:var(--lilac)}
+.mgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.rec{max-width:340px;width:100%;margin:0 auto;display:block}
+@media(prefers-reduced-motion:no-preference){.spin{animation:sp 10s linear infinite;transform-origin:170px 170px}@keyframes sp{to{transform:rotate(360deg)}}}
+.paused .spin{animation-play-state:paused}
+.trk{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px dashed color-mix(in srgb,var(--ink) 18%,transparent)}
+.trk button{width:44px;padding:0;justify-content:center;background:var(--card)}
+.trk b{font-weight:500}
+.trk small{display:block;color:var(--soft)}
+.trk .hand{font-size:19px;display:block}
+.trk.on button{background:var(--rose);color:#fff}
+/* updates */
+.ups{background:var(--sage)}
+.ugrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
+.u{background:var(--card);border-radius:18px;padding:22px;position:relative}
+.u .hand{font-size:20px}
+.u h3{margin:4px 0 6px}
+.u p{margin:0;color:var(--soft)}
+.u svg{position:absolute;right:16px;top:16px;width:34px;height:34px;color:var(--rose)}
+/* diary */
+.diary{background:var(--blush)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:40px;align-items:start}
+.page{background:var(--card);border-radius:6px 18px 18px 6px;padding:26px 30px;margin-bottom:20px;background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);background-position:0 20px;box-shadow:inset 3px 0 0 var(--rose)}
+.page time{font-family:Caveat,cursive;font-size:22px;color:var(--hand)}
+.page h3{font-size:30px;margin:2px 0 6px}
+.page p{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:34px;margin:0}
+.page .x{float:right;min-height:36px;font-size:12px;background:transparent;border-color:transparent;color:var(--soft)}
+form.write{background:var(--card);border-radius:18px;padding:24px;position:sticky;top:84px}
+label{display:block;font-size:13px;font-weight:500;color:var(--soft);margin:14px 0 6px}
+input[type=text],textarea{width:100%;font:16px "DM Sans",sans-serif;color:var(--ink);background:var(--base);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+textarea{min-height:150px;resize:vertical;font-family:"Cormorant Garamond",serif;font-size:19px}
+.primary{background:var(--rose);color:#fff;border-color:var(--rose);margin-top:14px}
+.primary:hover{background:var(--hand)}
+/* cartoon */
+.toon{background:var(--sky)}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:44px;align-items:center}
+.frame{background:#fff;border-radius:6px;padding:16px;box-shadow:0 14px 34px -22px #4a344270;transform:rotate(-.8deg)}
+.frame .im{border:0;padding:0;width:100%;background:none;cursor:pointer;display:block}
+.frame svg,.frame img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.frame .hand{text-align:center;font-size:24px;color:#8a5a6c;margin-top:10px}
+footer{background:linear-gradient(160deg,var(--lilac),var(--peach))}
+footer .w{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+footer h2{font-size:clamp(34px,4vw,48px)}
+@media(max-width:820px){.hero .w,.mgrid,.dgrid,.tgrid{grid-template-columns:1fr}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}form.write{position:static}.collage{height:360px;max-width:460px;width:100%;margin:0 auto}}
+@media(max-width:520px){.board{columns:2;column-gap:12px}.tile{margin-bottom:12px;border-radius:14px}.tile figcaption .hand{font-size:19px}.tile figcaption small{display:none}.sh svg{width:52px;height:52px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="flo" viewBox="0 0 80 90"><path class="ln" d="M40 88V30"/><path class="ln" d="M40 66c-12 0-18-7-18-16 10 0 18 6 18 16z"/><path class="ln" d="M40 54c11-1 17-8 17-17-10 1-17 7-17 17z"/><g transform="translate(40 22)" class="ln"><ellipse cx="0" cy="-8" rx="4.2" ry="8"/><ellipse cx="0" cy="-8" rx="4.2" ry="8" transform="rotate(72)"/><ellipse cx="0" cy="-8" rx="4.2" ry="8" transform="rotate(144)"/><ellipse cx="0" cy="-8" rx="4.2" ry="8" transform="rotate(216)"/><ellipse cx="0" cy="-8" rx="4.2" ry="8" transform="rotate(288)"/><circle r="3"/></g></symbol>
+ <symbol id="spk" viewBox="0 0 24 24"><path class="ln" d="M12 2c0 6 4 10 10 10-6 0-10 4-10 10 0-6-4-10-10-10 6 0 10-4 10-10z"/></symbol>
+</defs></svg>
+
+<nav aria-label="Bölümler"><div class="w">
+ <a class="b" href="#top"><svg viewBox="0 0 24 24"><use href="#spk"/></svg>Benim Dünyam</a>
+ <div class="l"><a href="#pano" style="--c:var(--peach)">İlham panom</a><a href="#kitaplar" style="--c:var(--butter)">Sayfalar</a><a href="#muzik" style="--c:var(--lilac)">Şarkılar</a><a href="#bu-aralar" style="--c:var(--sage)">Bu aralar</a><a href="#gunluk" style="--c:var(--blush)">Günlük</a><a href="#cizgiler" style="--c:var(--sky)">Çizgiler</a></div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="w">
+ <div>
+  <span class="hand">hoş geldin, ayakkabılarını çıkar</span>
+  <h1>Benim Dünyam</h1>
+  <p class="lead">Kitap kokusu, ılık bir kahve, kulağımda bir şarkı ve biraz da hayal. Burası, sevdiğim küçük şeylerin toplandığı yer.</p>
+  <div class="now"><span><b>okuyorum</b> · Küçük Prens</span><span><b>dinliyorum</b> · Clair de Lune</span><span><b>hissediyorum</b> · huzurlu</span></div>
+ </div>
+ <div class="collage" id="collage" aria-label="Fotoğraf kolajı"></div>
+</div></header>
+
+<section class="band" id="pano" style="background:var(--peach)"><div class="w">
+ <div class="sh"><span class="hand">gözüme takılan güzellikler</span><h2>İlham panom</h2><svg viewBox="0 0 80 90" aria-hidden="true"><use href="#flo"/></svg></div>
+ <div class="board" id="board"></div>
+ <div class="board-ctl"><span class="note">Bir kareye tıkla, yerine kendi fotoğrafını koy. Panodaki çizimler örnektir; seçtiğin fotoğraflar bu tarayıcıda saklanır.</span><button id="reset">Panoyu sıfırla</button></div>
+</div></section>
+
+<section class="band books" id="kitaplar"><div class="w">
+ <div class="sh"><span class="hand">bir sayfa daha, sonra uyuyacağım (söz)</span><h2>Sayfalar arasında</h2><svg viewBox="0 0 70 70" aria-hidden="true"><path class="ln" d="M8 18c10-4 19-3 27 3v38c-8-6-17-7-27-3zM62 18c-10-4-19-3-27 3v38c8-6 17-7 27-3z"/><path class="ln" d="M14 28c5-1 10 0 14 2M14 36c5-1 10 0 14 2"/></svg></div>
+ <div class="shelf" id="shelf"></div>
+</div></section>
+
+<section class="band music" id="muzik"><div class="w mgrid">
+ <svg class="rec paused" id="rec" viewBox="0 0 340 340" role="img" aria-label="Dönen plak çizimi">
+  <circle cx="170" cy="178" r="150" fill="#4a344222"/>
+  <g class="spin">
+   <circle cx="170" cy="170" r="150" fill="#3f2e3a"/>
+   <g fill="none" stroke="#ffffff" stroke-opacity=".08"><circle cx="170" cy="170" r="132"/><circle cx="170" cy="170" r="116"/><circle cx="170" cy="170" r="100"/><circle cx="170" cy="170" r="84"/></g>
+   <path d="M170 34a136 136 0 0 1 118 70" stroke="#ffffff" stroke-opacity=".18" stroke-width="10" fill="none" stroke-linecap="round"/>
+   <circle cx="170" cy="170" r="50" fill="#e9b8c6"/>
+   <g transform="translate(170 170) scale(.5)" style="color:#fff"><use href="#flo" x="-40" y="-50" width="80" height="90"/></g>
+   <circle cx="170" cy="170" r="5" fill="#3f2e3a"/>
+  </g>
+ </svg>
+ <div>
+  <div class="sh" style="margin-bottom:16px"><span class="hand">ruh halime göre seçilmiş</span><h2>Kulağımda çalanlar</h2></div>
+  <div id="tracks"></div>
+ </div>
+</div></section>
+
+<section class="band ups" id="bu-aralar"><div class="w">
+ <div class="sh"><span class="hand">hayatımdan küçük haberler</span><h2>Bu aralar</h2><svg viewBox="0 0 70 70" aria-hidden="true"><path class="ln" d="M20 30h28v16a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12z"/><path class="ln" d="M48 34h5a6 6 0 0 1 0 12h-6"/><path class="ln" d="M28 22c-3-5 3-7 0-12M38 22c-3-5 3-7 0-12"/></svg></div>
+ <div class="ugrid" id="ups"></div>
+</div></section>
+
+<section class="band diary" id="gunluk"><div class="w">
+ <div class="sh"><span class="hand">kimseye söyleme</span><h2>Sevgili günlük</h2><svg viewBox="0 0 70 70" aria-hidden="true"><path class="ln" d="M16 10h34l6 6v44H16z"/><path class="ln" d="M24 24h22M24 32h22M24 40h14"/><path class="ln" d="M42 50c4-6 10-4 8 0s-8 6-8 0z"/></svg></div>
+ <div class="dgrid">
+  <div id="entries"></div>
+  <form class="write" id="df">
+   <h3>Bugün içimden geçenler</h3>
+   <label for="dt">Başlık</label><input type="text" id="dt" required placeholder="Pazar sabahı, yağmur">
+   <label for="db">Sevgili günlük...</label><textarea id="db" required placeholder="Bugün en çok neye gülümsedin?"></textarea>
+   <button type="submit" class="primary">Sayfaya yaz</button>
+   <p class="note">Yazılar bu tarayıcıda saklanır. İlk üç sayfa örnektir.</p>
+  </form>
+ </div>
+</div></section>
+
+<section class="band toon" id="cizgiler"><div class="w tgrid">
+ <figure style="margin:0" class="frame"><button class="im" id="toonBtn" aria-label="Karikatür ekle">
+  <svg viewBox="0 0 400 300" role="img" aria-label="Kitap okuyan kız çizimi, yanında yükselen kitap yığını">
+   <rect width="400" height="300" fill="#fffdfb"/>
+   <g fill="none" stroke="#4a3442" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 262h360"/>
+    <path d="M80 262v-70q0-18 18-18h92q18 0 18 18v70"/><path d="M80 214h128"/>
+    <circle cx="146" cy="126" r="24"/><path d="M122 120c0-24 48-30 50 0M122 120c-8 24-6 44-14 58M172 122c6 20 8 40 16 54"/>
+    <path d="M138 128h.1M156 128h.1" stroke-width="4"/><path d="M142 140q5 3 10 0"/>
+    <path d="M130 152l-8 40h48l-8-40"/>
+    <path d="M118 176l28 10 28-10"/><path d="M128 172l18 6 18-6v16l-18 6-18-6z" fill="#f6d6dc"/>
+    <path d="M300 262v-22h56v22M296 240v-20h64v20M304 220v-22h50v22M298 198v-20h60v20M306 178v-22h46v22M300 156v-20h56v20"/>
+    <path d="M326 136v-14M318 122h16"/>
+   </g>
+   <g style="color:#d68a9e"><use href="#spk" x="220" y="60" width="18" height="18"/><use href="#spk" x="250" y="96" width="12" height="12"/><use href="#spk" x="60" y="70" width="14" height="14"/></g>
+   <path d="M210 150q20-30 60-24" fill="none" stroke="#d68a9e" stroke-width="1.5" stroke-dasharray="4 5"/>
+  </svg></button>
+  <figcaption class="hand">“Okuyacaklarım listem benden hızlı büyüyor.”</figcaption>
+ </figure>
+ <div>
+  <div class="sh" style="margin-bottom:12px"><span class="hand">kendime gülebildiğim yer</span><h2>Gülümseten çizgiler</h2></div>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1.45;margin:0">Hayatın küçük komik anları burada kâğıda dökülüyor. Çizime tıkla, kendi karikatürünü koy.</p>
+ </div>
+</div></section>
+
+<footer class="band"><div class="w">
+ <div><span class="hand">buraya kadar geldiysen</span><h2>teşekkür ederim, iyi ki geldin</h2></div>
+ <span class="note">Benim Dünyam · 2026 · Kitaplar, şarkılar ve yazılar örnek içeriktir.</span>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const rng=n=>{let s=n;return()=>(s=s*16807%2147483647)/2147483647};
+
+/* aesthetic still lifes, drawn */
+const art={
+coffee:()=>`<svg viewBox="0 0 300 360"><defs><radialGradient id="cf" cx=".45" cy=".4"><stop offset="0" stop-color="#c8936b"/><stop offset="1" stop-color="#8f5d3f"/></radialGradient></defs><rect width="300" height="360" fill="#f3dccd"/>${Array.from({length:18},(_,i)=>`<rect x="0" y="${i*20}" width="300" height="1" fill="#e8c6b3"/>`).join('')}<ellipse cx="156" cy="196" rx="112" ry="112" fill="#d9b5a2" opacity=".5"/><circle cx="150" cy="186" r="108" fill="#fffaf6"/><circle cx="150" cy="186" r="92" fill="#f4ebe4"/><circle cx="150" cy="186" r="74" fill="#fffaf6"/><circle cx="150" cy="186" r="64" fill="url(#cf)"/><path d="M150 214c-26-16-34-32-24-42 8-7 18-3 24 6 6-9 16-13 24-6 10 10 2 26-24 42z" fill="#f6e4d0"/><path d="M226 150q30-8 34 14t-28 22" fill="none" stroke="#fffaf6" stroke-width="12"/><rect x="40" y="300" width="90" height="10" rx="5" fill="#c9a28b" transform="rotate(-24 40 300)"/><g fill="#9fb59a"><ellipse cx="250" cy="300" rx="16" ry="7" transform="rotate(-30 250 300)"/><ellipse cx="236" cy="318" rx="14" ry="6" transform="rotate(20 236 318)"/></g></svg>`,
+tulips:()=>`<svg viewBox="0 0 300 420"><rect width="300" height="420" fill="#e1ebdd"/><rect y="330" width="300" height="90" fill="#d1dfcc"/><ellipse cx="150" cy="346" rx="70" ry="10" fill="#b9cbb3"/>${[[-38,110,'#f2a9b5'],[-10,80,'#f7c3a9'],[18,96,'#f2a9b5'],[44,128,'#f6d2a0'],[-60,140,'#f7c3a9']].map(([dx,y,c],i)=>`<path d="M150 300Q${150+dx*.4} ${y+80} ${150+dx} ${y+22}" stroke="#86a57f" stroke-width="4" fill="none"/><path d="M${150+dx-15} ${y+24}q-2-26 6-34l9 10 9-10q8 8 6 34q-15 12-30 0z" fill="${c}"/><path d="M${150+dx} ${y+30}q-6-14 0-28" stroke="#ffffff70" stroke-width="2" fill="none"/>`).join('')}<path d="M100 200q-30-30-6-60q14 30 6 60z" fill="#9fbf97"/><path d="M204 210q36-26 20-62q-22 26-20 62z" fill="#9fbf97"/><path d="M110 250h80l-6 90q-34 10-68 0z" fill="#ffffff" opacity=".55"/><path d="M114 290h72l-4 50q-32 9-64 0z" fill="#cfe3e4" opacity=".7"/><path d="M118 256l-3 70" stroke="#fff" stroke-width="4" opacity=".8"/></svg>`,
+books:()=>`<svg viewBox="0 0 300 300"><defs><radialGradient id="gl"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe7a8" stop-opacity="0"/></radialGradient></defs><rect width="300" height="300" fill="#f7ebc8"/><circle cx="160" cy="92" r="80" fill="url(#gl)"/><rect y="254" width="300" height="46" fill="#ecdcae"/>${[['#e8c1bf',30,232,240,22],['#c9d8c5',44,210,214,22],['#f4e2b8',36,188,228,22],['#d9cbe8',52,168,200,20]].map(([c,x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${c}"/><rect x="${x+w-10}" y="${y+3}" width="8" height="${h-6}" fill="#fffaf0"/><rect x="${x+14}" y="${y+h/2-1}" width="${w*.35}" height="2" fill="#4a344230"/>`).join('')}<rect x="140" y="112" width="40" height="56" rx="4" fill="#fffaf2"/><ellipse cx="160" cy="112" rx="20" ry="5" fill="#f2e6d0"/><path d="M160 110v-8" stroke="#4a3442" stroke-width="2"/><path d="M160 100c-9-10-2-24 0-30 3 8 10 18 0 30z" fill="#f6b860"/><path d="M160 98c-4-5-1-11 0-14 2 4 4 9 0 14z" fill="#fff3c9"/></svg>`,
+moon:()=>`<svg viewBox="0 0 300 380"><defs><linearGradient id="nt" x2="0" y2="1"><stop offset="0" stop-color="#3d3a66"/><stop offset="1" stop-color="#9d8cc4"/></linearGradient></defs><rect width="300" height="380" fill="#efe6f6"/><path d="M60 330V140a90 90 0 0 1 180 0v190z" fill="url(#nt)"/>${Array.from({length:22},(_,i)=>{const r=rng(i+5);return `<circle cx="${70+r()*160}" cy="${70+r()*200}" r="${.8+r()*1.6}" fill="#fff" opacity="${.5+r()*.5}"/>`}).join('')}<circle cx="176" cy="130" r="30" fill="#fdf0cf"/><circle cx="190" cy="120" r="28" fill="#4b4674"/><path d="M60 330V140a90 90 0 0 1 180 0v190" fill="none" stroke="#fffaf8" stroke-width="10"/><path d="M150 52v278M60 230h180" stroke="#fffaf8" stroke-width="6"/><path d="M40 60q40 120 0 280h-40V60z" fill="#f2c6d1"/><path d="M260 60q-40 120 0 280h40V60z" fill="#f2c6d1"/><rect x="40" y="326" width="220" height="14" rx="3" fill="#fffaf8"/><path d="M200 326h40l-4-26h-32z" fill="#e8b4a0"/><path d="M220 300q-14-20 0-34q14 14 0 34zM220 300q-24-8-22-24q18 4 22 24zM220 300q24-8 22-24q-18 4-22 24z" fill="#8fb08a"/></svg>`,
+quote:()=>`<svg viewBox="0 0 300 300"><rect width="300" height="300" fill="#fbe1e6"/><rect x="18" y="18" width="264" height="264" rx="10" fill="none" stroke="#d68a9e" stroke-width="1.2"/><text x="150" y="128" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="34" fill="#4a3442">küçük şeyler,</text><text x="150" y="168" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="34" fill="#4a3442">büyük mutluluklar</text><g style="color:#d68a9e"><use href="#spk" x="141" y="200" width="18" height="18"/></g></svg>`,
+palette:()=>`<svg viewBox="0 0 300 250"><rect width="300" height="250" fill="#fffbf8"/><text x="150" y="58" text-anchor="middle" font-family="Caveat,cursive" font-size="30" fill="#b76b83">aralık renklerim</text>${[['#f6cfc0','şeftali'],['#f6e7b2','vanilya'],['#d9cdee','lila'],['#cfe0c9','adaçayı'],['#f2b9c6','gül']].map(([c,n],i)=>`<circle cx="${42+i*54}" cy="130" r="22" fill="${c}"/><text x="${42+i*54}" y="182" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="12" fill="#8e7686">${n}</text>`).join('')}</svg>`,
+sunset:()=>`<svg viewBox="0 0 300 400"><defs><linearGradient id="ss" x2="0" y2="1"><stop offset="0" stop-color="#c9d9ef"/><stop offset=".45" stop-color="#f6c9c4"/><stop offset=".7" stop-color="#fbe0c4"/></linearGradient><linearGradient id="se" x2="0" y2="1"><stop offset="0" stop-color="#b6c9e2"/><stop offset="1" stop-color="#8fb0d0"/></linearGradient></defs><rect width="300" height="400" fill="url(#ss)"/><circle cx="150" cy="250" r="44" fill="#fff2dc"/><g fill="#fff" opacity=".7"><ellipse cx="80" cy="110" rx="46" ry="10"/><ellipse cx="220" cy="80" rx="36" ry="8"/></g><rect y="250" width="300" height="150" fill="url(#se)"/>${Array.from({length:9},(_,i)=>`<rect x="${130-i*4}" y="${262+i*13}" width="${40+i*8}" height="3" rx="1.5" fill="#fff2dc" opacity="${.8-i*.07}"/>`).join('')}<path d="M226 246l12-34 2 34z" fill="#fffaf6"/><path d="M220 248h26l-4 6h-18z" fill="#4a3442" opacity=".6"/><path d="M60 150q6-6 12 0q6-6 12 0M98 170q4-4 8 0q4-4 8 0" fill="none" stroke="#4a3442" stroke-width="1.4" opacity=".5"/></svg>`,
+cherries:()=>`<svg viewBox="0 0 300 300"><defs><pattern id="gh" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#fff6f6"/><rect width="12" height="24" fill="#f9d9dd" opacity=".6"/><rect width="24" height="12" fill="#f9d9dd" opacity=".6"/></pattern></defs><rect width="300" height="300" fill="url(#gh)"/><path d="M150 70q-30 60-50 120M150 70q20 60 46 112" fill="none" stroke="#7d9a6e" stroke-width="4"/><path d="M150 70q30-30 60-10q-30 20-60 10z" fill="#9fbf8a"/><path d="M150 70q20-6 54-8" stroke="#7d9a6e" stroke-width="1.5" fill="none"/>${[[100,206],[198,198]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="34" fill="#d9576b"/><circle cx="${x+4}" cy="${y+6}" r="28" fill="#c54459" opacity=".35"/><ellipse cx="${x-12}" cy="${y-12}" rx="9" ry="6" fill="#fff" opacity=".7" transform="rotate(-30 ${x-12} ${y-12})"/>`).join('')}</svg>`,
+daisies:()=>`<svg viewBox="0 0 300 340"><rect width="300" height="340" fill="#e3eef7"/><path d="M0 190q150-40 300 0v150H0z" fill="#d6e7cd"/><path d="M0 240q150-30 300 0v100H0z" fill="#c4dcb9"/>${(()=>{const r=rng(9);return Array.from({length:16},()=>{const x=20+r()*260,y=200+r()*130,s=.5+((y-200)/130)*.8;return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"><path d="M0 0v40" stroke="#86a57f" stroke-width="3"/>${[0,40,80,120,160,200,240,280,320].map(a=>`<ellipse cx="0" cy="-12" rx="5" ry="12" fill="#fff" transform="rotate(${a})"/>`).join('')}<circle r="6" fill="#f5c85e"/></g>`}).join('')})()}</svg>`
+};
+const pins=[['coffee','pazar sabahı','#kahve',360/300],['quote','not aldım','#söz',1],['tulips','çiçekler hep iyi gelir','#çiçek',420/300],['moon','ay ışığında','#gece',380/300],['books','okuma köşem','#kitap',1],['sunset','denize karşı','#akşam',400/300],['palette','renk paletim','#ilham',250/300],['cherries','yaz özlemi','#meyve',1],['daisies','papatya tarlası','#bahar',340/300]];
+let mine=store.get('dunya-pins',{});
+const tileHTML=([k,c,t,ar],i)=>`<figure class="tile"><button class="im" data-i="${i}" aria-label="${esc(c)}: kendi fotoğrafını koy" style="--ar:${1/ar}">${mine[i]?`<img alt="${esc(c)}" src="${esc(mine[i])}">`:art[k]()}<span class="swap">fotoğrafını koy</span></button><figcaption><span class="hand">${esc(c)}</span><small>${esc(t)}</small></figcaption></figure>`;
+const renderBoard=()=>{$('#board').innerHTML=pins.map(tileHTML).join('');
+ const cl=[[0,'2%','4%','52%','62%',-4],[2,'48%','0%','44%','70%',3],[3,'26%','34%','40%','60%',-1]];
+ $('#collage').innerHTML=cl.map(([i,l,t,w,h,r])=>`<div class="pin" style="left:${l};top:${t};width:${w};height:${h};transform:rotate(${r}deg)"><span class="tape"></span>${mine[i]?`<img alt="" src="${esc(mine[i])}">`:art[pins[i][0]]().replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ')}<span class="hand">${esc(pins[i][1])}</span></div>`).join('')};
+renderBoard();
+const pick=cb=>{const inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.onchange=()=>{const f=inp.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,800/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);cb(c.toDataURL('image/jpeg',.82))};im.src=u};inp.click()};
+$('#board').addEventListener('click',e=>{const b=e.target.closest('.im');if(!b)return;pick(d=>{mine[b.dataset.i]=d;if(!store.set('dunya-pins',mine)){}renderBoard()})});
+$('#reset').onclick=()=>{mine={};store.set('dunya-pins',mine);renderBoard()};
+$('#toonBtn').addEventListener('click',()=>pick(d=>{const b=$('#toonBtn');b.innerHTML=`<img alt="Karikatür" src="${esc(d)}">`}));
+
+/* books */
+const books=[['Küçük Prens','Saint-Exupéry','#fae6ea','okuyorum','“en güzel şeyler kalple görülür” sayfası katlı'],['Beyaz Geceler','Dostoyevski','#ece5f7','bitti','bir gecede bitirdim, pişman değilim'],['Momo','Michael Ende','#e3eddf','bitti','zaman hırsızlarına dikkat'],['Kürk Mantolu Madonna','Sabahattin Ali','#fae5db','sırada','herkes öneriyor, sıra geldi']];
+$('#shelf').innerHTML=books.map(([t,a,c,s,n])=>`<div class="book"><div class="cv" style="background:linear-gradient(160deg,${c},color-mix(in srgb,${c} 70%,#fff))"><b>${esc(t)}</b><small>${esc(a)}</small></div><span class="hand">${esc(n)}</span><span class="st">${esc(s)}</span></div>`).join('');
+
+/* music */
+const tracks=[['Clair de Lune','Debussy','yağmurlu pencereler için'],['Gülümse','Sezen Aksu','mutfakta dans ederken'],['Nuvole Bianche','Ludovico Einaudi','kitap okurken arka planda'],['La Vie en Rose','Édith Piaf','pembe bir gün için'],['Ben Bir Ceviz Ağacıyım','Cem Karaca','sonbahar yürüyüşleri']];
+let on=-1;
+const renderT=()=>{$('#tracks').innerHTML=tracks.map(([t,a,n],i)=>`<div class="trk${i===on?' on':''}"><button data-i="${i}" aria-label="${esc(t)} ${i===on?'durdur':'seç'}">${i===on?'❚❚':'▶'}</button><div><b>${esc(t)}</b><small>${esc(a)}</small><span class="hand">${esc(n)}</span></div></div>`).join('');$('#rec').classList.toggle('paused',on<0)};
+renderT();
+$('#tracks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;on=on===i?-1:i;renderT()});
+
+/* updates */
+const ico={brush:'<path class="ln" d="M24 4l6 6-14 14-6-6z"/><path class="ln" d="M10 18c-4 0-6 4-6 10 6 0 10-2 10-6"/>',leaf:'<path class="ln" d="M6 28C6 14 16 6 30 4c0 14-8 24-24 24z"/><path class="ln" d="M8 26C14 18 20 12 26 8"/>',star:'<use href="#spk"/>',heart:'<path class="ln" d="M17 29C6 21 3 15 6 10c3-4 8-4 11 1 3-5 8-5 11-1 3 5 0 11-11 19z"/>'};
+const ups=[['brush','yeni bir başlangıç','Sulu boya','Kursa başladım. İlk çalışmam bir şeftali; biraz yamuk ama çok sevimli.'],['leaf','balkondan haberler','Fesleğen filizlendi','Her sabah ilk iş ona günaydın diyorum.'],['star','bu ayın hedefi','Her gün 20 sayfa','On iki gündür aksatmadım, kendimle gurur duyuyorum.'],['heart','yakında','Kitap kulübü','Ayda bir, bir çay ve bir kitap etrafında buluşmak istiyorum.']];
+$('#ups').innerHTML=ups.map(([i,h,t,p])=>`<div class="u"><svg viewBox="0 0 34 34" aria-hidden="true">${ico[i]}</svg><span class="hand">${esc(h)}</span><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
+
+/* diary */
+const sample=[{t:'Yağmurlu bir pazar',d:'6 Aralık 2026',b:'Bütün gün pencere kenarındaydım. Camdan süzülen damlaları saydım, çay demledim, kitabımın yarısını bitirdim. Bazen hiçbir şey yapmamak, en güzel şeyi yapmak oluyor.'},{t:'Sahilde yürüyüş',d:'1 Aralık 2026',b:'Soğuktu ama güneş vardı. Martılar simit peşindeydi, ben de onlara biraz paylaştım. Dönüşte uzun zamandır aramadığım birini aradım.'},{t:'Eski fotoğraflar',d:'24 Kasım 2026',b:'Dolabı toplarken çocukluk albümümü buldum. Her sayfada başka bir yazın kokusu vardı.'}];
+let entries=store.get('dunya-diary',null)||sample.slice();
+const renderD=()=>{$('#entries').innerHTML=entries.map((e,i)=>`<article class="page"><button class="x" data-i="${i}" aria-label="${esc(e.t)} sayfasını sil">sil</button><time>${esc(e.d)}</time><h3>${esc(e.t)}</h3><p>${esc(e.b)}</p></article>`).join('')||'<p class="hand">ilk sayfa seni bekliyor...</p>'};
+renderD();
+$('#entries').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;entries.splice(+b.dataset.i,1);store.set('dunya-diary',entries);renderD()});
+$('#df').addEventListener('submit',e=>{e.preventDefault();const t=$('#dt').value.trim(),b=$('#db').value.trim();if(!t||!b)return;
+ const d=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+ entries.unshift({t,d,b});store.set('dunya-diary',entries);renderD();e.target.reset()});
+}
+</script>
+</body>
+</html>
