@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benim Dünyam</title>
-<meta name="claude:search" content="Pastel renkli, kişisel bir blog sayfası. Uçaklı bir açılış animasyonu, ilham panosu, kitap alıntıları, Spotify oynatıcılı şarkı listesi, bu aralar notları ve günlük içerir. Pinterest panosu ve kişisel günlük havasında.">
+<meta name="claude:search" content="Pastel renkli, kişisel bir blog sayfası. Uçaklı bir açılış animasyonu, ilham panosu, kitap alıntıları ve yorumları, Spotify oynatıcılı şarkı listesi ve ziyaretçilerin şarkı ekleyebildiği plak, bu aralar notları ve günlük içerir. Pinterest panosu ve kişisel günlük havasında.">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Caveat:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
 /* VOICE dreamy, personal, a little poetic; grown-up but sweet
@@ -112,7 +112,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .page h3{font-size:30px;margin:2px 0 6px}
 .page p{font-family:"Cormorant Garamond",serif;font-size:20px;line-height:34px;margin:0}
 .page .x{float:right;min-height:36px;font-size:12px;background:transparent;border-color:transparent;color:var(--soft)}
-form.write{background:var(--card);border-radius:18px;padding:24px;position:sticky;top:84px}
+div.write{background:var(--card);border-radius:18px;padding:24px;position:sticky;top:84px}
 label{display:block;font-size:13px;font-weight:500;color:var(--soft);margin:14px 0 6px}
 input[type=text],textarea{width:100%;font:16px "DM Sans",sans-serif;color:var(--ink);background:var(--base);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
 textarea{min-height:150px;resize:vertical;font-family:"Cormorant Garamond",serif;font-size:19px}
@@ -121,7 +121,7 @@ textarea{min-height:150px;resize:vertical;font-family:"Cormorant Garamond",serif
 footer{background:linear-gradient(160deg,var(--lilac),var(--peach))}
 footer .w{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
 footer h2{font-size:clamp(34px,4vw,48px)}
-@media(max-width:820px){.hero .w,.mgrid,.dgrid{grid-template-columns:1fr}.shelf{grid-template-columns:1fr}form.write{position:static}.collage{height:360px;max-width:460px;width:100%;margin:0 auto}}
+@media(max-width:820px){.hero .w,.mgrid,.dgrid{grid-template-columns:1fr}.shelf{grid-template-columns:1fr}div.write{position:static}.collage{height:360px;max-width:460px;width:100%;margin:0 auto}}
 @media(max-width:520px){.board{columns:2;column-gap:12px}.tile{margin-bottom:12px;border-radius:14px}.tile figcaption .hand{font-size:19px}.tile figcaption small{display:none}.sh svg{width:52px;height:52px}.book{grid-template-columns:88px minmax(0,1fr);gap:16px;padding:16px}.book blockquote{font-size:19px}}
 /* intro: plane with smoke trail, then sparkles */
 html.lock{overflow:hidden}
@@ -144,6 +144,12 @@ html.lock{overflow:hidden}
 .cm .hand{font-size:19px;margin:0}
 .cmbox{margin-top:28px;background:#ffffffb3;border-radius:18px;padding:24px}
 .cmbox .note{margin:4px 0 12px}
+.recw{display:flex;flex-direction:column;align-items:center;gap:8px}
+.rec{cursor:pointer}
+.addsong{background:none;border:0;min-height:44px;padding:0 8px}
+.addsong:hover{background:none}.addsong:hover .hand{text-decoration:underline}
+.addsong .hand{font-size:23px}
+#oneri h3{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -199,6 +205,7 @@ html.lock{overflow:hidden}
 </div></section>
 
 <section class="band music" id="muzik"><div class="w mgrid">
+ <div class="recw">
  <svg class="rec paused" id="rec" viewBox="0 0 340 340" role="img" aria-label="Dönen plak çizimi">
   <circle cx="170" cy="178" r="150" fill="#4a344222"/>
   <g class="spin">
@@ -210,11 +217,19 @@ html.lock{overflow:hidden}
    <circle cx="170" cy="170" r="5" fill="#3f2e3a"/>
   </g>
  </svg>
+  <button type="button" class="addsong" id="addBtn" aria-expanded="false" aria-controls="oneri"><span class="hand">plağa dokun, bir şarkı ekle</span></button>
+ </div>
  <div>
   <div class="sh" style="margin-bottom:16px"><span class="hand">ruh halime göre seçilmiş</span><h2>Kulağımda çalanlar</h2></div>
   <div id="tracks"></div>
   <div id="spot"><div id="spotEl"></div></div>
   <div id="yt" aria-live="polite"></div>
+  <div class="cmbox" id="oneri" hidden>
+   <h3>Ziyaretçilerin eklediği şarkılar</h3>
+   <div id="sugList"><p class="note">Henüz şarkı eklenmedi. İlk şarkıyı sen ekle!</p></div>
+   <p class="note">Eklemek için aşağıya <b>Şarkı adı - Sanatçı</b> şeklinde yaz, örneğin “Gülümse - Sezen Aksu”. Yazmak için GitHub hesabıyla giriş yapman gerekiyor; eklediğin şarkı sayfa yenilenince listede görünür.</p>
+   <div id="sugIn"></div>
+  </div>
  </div>
 </div></section>
 
@@ -227,13 +242,12 @@ html.lock{overflow:hidden}
  <div class="sh"><span class="hand">kimseye söyleme</span><h2>Sevgili günlük</h2><svg viewBox="0 0 70 70" aria-hidden="true"><path class="ln" d="M16 10h34l6 6v44H16z"/><path class="ln" d="M24 24h22M24 32h22M24 40h14"/><path class="ln" d="M42 50c4-6 10-4 8 0s-8 6-8 0z"/></svg></div>
  <div class="dgrid">
   <div id="entries"></div>
-  <form class="write" id="df">
+  <div class="write" id="df">
    <h3>Bugün içimden geçenler</h3>
-   <label for="dt">Başlık</label><input type="text" id="dt" required placeholder="Pazar sabahı, yağmur">
-   <label for="db">Sevgili günlük...</label><textarea id="db" required placeholder="Bugün en çok neye gülümsedin?"></textarea>
-   <button type="submit" class="primary">Sayfaya yaz</button>
-   <p class="note">Yazılar bu tarayıcıda saklanır.</p>
-  </form>
+   <p class="note">Bu günlüğe sadece sahibi yazabilir. Yazılar GitHub'da saklanır ve herkes okuyabilir.</p>
+   <button type="button" class="primary" id="dwBtn" aria-expanded="false" aria-controls="dwIn">Günlüğe yaz</button>
+   <div id="dwIn" hidden><p class="note">İlk satır başlık olur, altına yazını yaz. Göndermek için GitHub hesabınla giriş yap; yazın sayfa yenilenince günlükte görünür.</p><div id="dwBox"></div></div>
+  </div>
  </div>
 </div></section>
 
@@ -314,26 +328,52 @@ const play=i=>{
  if(prev[i]){sp.ctl&&sp.ctl.pause();$('#spot').classList.remove('on');aud.src=prev[i];aud.play().catch(()=>playSp(i));
   const id=spId(tracks[i][3]);$('#yt').innerHTML=`<p class="note">Şarkının 30 saniyelik bölümü çalıyor.${id?` <a href="https://open.spotify.com/${id.replace(':','/')}" target="_blank" rel="noopener">Tamamını Spotify'da dinle</a>`:''}</p>`;return}
  aud.pause();playSp(i)};
-aud.addEventListener('ended',()=>{on=-1;renderT();$('#yt').innerHTML=''});
+aud.addEventListener('ended',()=>{on=-1;renderT();$('#yt').innerHTML='';if(son>=0){son=-1;renderS()}});
 let on=-1;
 const renderT=()=>{$('#tracks').innerHTML=tracks.map(([t,a,n],i)=>`<div class="trk${i===on?' on':''}"><button data-i="${i}" aria-label="${esc(t)} ${i===on?'durdur':'seç'}">${i===on?'❚❚':'▶'}</button><div><b>${esc(t)}</b><small>${esc(a)}</small><span class="hand">${esc(n)}</span></div></div>`).join('');$('#rec').classList.toggle('paused',on<0)};
 renderT();
-$('#tracks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;on=on===i?-1:i;renderT();play(on)});
+$('#tracks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(son>=0){son=-1;renderS()}on=on===i?-1:i;renderT();play(on)});
+
+/* the repo's issues, read once with GitHub's public API (songs and diary are stored as issue comments) */
+const OWNER='senakrl2',ghI=(()=>{let p;return()=>p||(p=fetch('https://api.github.com/repos/senakrl2/senaa/issues?state=all&per_page=100').then(r=>r.json()).catch(()=>[]))})();
+const ghC=title=>ghI().then(l=>{const is=Array.isArray(l)&&l.find(x=>x.title===title);return is&&is.comments?fetch(is.comments_url+'?per_page=100').then(r=>r.json()):[]});
+const utt=(el,term,label)=>{const s=document.createElement('script');s.src='https://utteranc.es/client.js';s.async=true;s.crossOrigin='anonymous';for(const [k,v] of Object.entries({repo:'senakrl2/senaa','issue-term':term,label,theme:'github-light'}))s.setAttribute(k,v);el.append(s)};
+
+/* songs visitors add: comments on one GitHub issue (via utterances), read back with GitHub's public API */
+const SUG='Şarkı önerileri',sugs=[],sprev=[];let son=-1;
+const renderS=()=>{if(!sugs.length)return;$('#sugList').innerHTML=sugs.map(([t,a,u],i)=>`<div class="trk${i===son?' on':''}"><button data-s="${i}" aria-label="${esc(t)} ${i===son?'durdur':'çal'}">${i===son?'❚❚':'▶'}</button><div><b>${esc(t)}</b><small>${esc(a)}${u?' · '+esc(u)+' ekledi':''}</small></div></div>`).join('')};
+const loadS=()=>ghC(SUG)
+ .then(cs=>{if(!Array.isArray(cs))return;sugs.length=0;
+  for(const c of cs){const line=String(c.body||'').split('\n').map(s=>s.trim()).find(Boolean);if(!line)continue;
+   const [t,a='']=line.replace(/^[*_#>\s]+|[*_]+$/g,'').split(/\s+[-–—]\s+/);if(t&&t.length<120)sugs.push([t.trim(),a.trim(),c.user&&c.user.login])}
+  renderS();
+  sugs.forEach(([t,a],i)=>{const cb='sgc'+i,key=norm(t),art=norm(a);
+   window[cb]=r=>{const hit=((r&&r.results)||[]).find(x=>x.previewUrl&&norm(x.trackName).includes(key)&&(!art||norm(x.artistName).includes(art)));if(hit)sprev[i]=hit.previewUrl;delete window[cb]};
+   const sc=document.createElement('script');sc.src='https://itunes.apple.com/search?'+new URLSearchParams({term:(a+' '+t).trim(),country:'tr',media:'music',entity:'song',limit:'15',callback:cb});document.body.append(sc)})})
+ .catch(()=>{});
+$('#sugList').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;const i=+b.dataset.s;
+ if(on>=0){on=-1;renderT();play(-1)}
+ if(son===i){son=-1;aud.pause();renderS();$('#rec').classList.add('paused');return}
+ if(!sprev[i]){const [t,a]=sugs[i];window.open('https://open.spotify.com/search/'+encodeURIComponent(t+' '+a),'_blank','noopener');return}
+ son=i;aud.src=sprev[i];aud.play().catch(()=>{});renderS();$('#rec').classList.remove('paused')});
+const openS=()=>{const box=$('#oneri'),b=$('#addBtn'),open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',open);
+ if(open&&!box.dataset.on){box.dataset.on=1;loadS();utt($('#sugIn'),SUG,'şarkı')}
+ if(open)box.scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('#addBtn').addEventListener('click',openS);$('#rec').addEventListener('click',openS);
 
 /* updates */
 const ico={brush:'<path class="ln" d="M24 4l6 6-14 14-6-6z"/><path class="ln" d="M10 18c-4 0-6 4-6 10 6 0 10-2 10-6"/>',leaf:'<path class="ln" d="M6 28C6 14 16 6 30 4c0 14-8 24-24 24z"/><path class="ln" d="M8 26C14 18 20 12 26 8"/>',star:'<use href="#spk"/>',heart:'<path class="ln" d="M17 29C6 21 3 15 6 10c3-4 8-4 11 1 3-5 8-5 11-1 3 5 0 11-11 19z"/>'};
 const ups=[['brush','yeni bir başlangıç','Ebru','Kursa başladım. Şu an temelini öğrenmeye çalışıyorum :)'],['leaf','küçük yeşil dostum','Kaktüsüm büyüdü','Her gün çıkmadan önce onunla konuşuyorum, ona iyi geldiğini düşünüyorum. Çok sevimli :)'],['heart','ayda bir','Kitap kulübü','Sevdiğim insanlarla ayda bir, bir kitap ve film hakkında değerlendirme yapmak için buluşuyoruz.']];
 $('#ups').innerHTML=ups.map(([i,h,t,p])=>`<div class="u"><svg viewBox="0 0 34 34" aria-hidden="true">${ico[i]}</svg><span class="hand">${esc(h)}</span><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
 
-/* diary */
-const sample=[{t:'Yağmurlu bir pazar',d:'6 Aralık 2026',b:'Bütün gün pencere kenarındaydım. Camdan süzülen damlaları saydım, çay demledim, kitabımın yarısını bitirdim. Bazen hiçbir şey yapmamak, en güzel şeyi yapmak oluyor.'},{t:'Sahilde yürüyüş',d:'1 Aralık 2026',b:'Soğuktu ama güneş vardı. Martılar simit peşindeydi, ben de onlara biraz paylaştım. Dönüşte uzun zamandır aramadığım birini aradım.'},{t:'Eski fotoğraflar',d:'24 Kasım 2026',b:'Dolabı toplarken çocukluk albümümü buldum. Her sayfada başka bir yazın kokusu vardı.'}];
-let entries=store.get('dunya-diary',null)||[];
-const renderD=()=>{$('#entries').innerHTML=entries.map((e,i)=>`<article class="page"><button class="x" data-i="${i}" aria-label="${esc(e.t)} sayfasını sil">sil</button><time>${esc(e.d)}</time><h3>${esc(e.t)}</h3><p>${esc(e.b)}</p></article>`).join('')||'<p class="hand">ilk sayfa seni bekliyor...</p>'};
-renderD();
-$('#entries').addEventListener('click',e=>{const b=e.target.closest('.x');if(!b)return;entries.splice(+b.dataset.i,1);store.set('dunya-diary',entries);renderD()});
-$('#df').addEventListener('submit',e=>{e.preventDefault();const t=$('#dt').value.trim(),b=$('#db').value.trim();if(!t||!b)return;
- const d=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
- entries.unshift({t,d,b});store.set('dunya-diary',entries);renderD();e.target.reset()});
+/* diary: the owner's comments on the "Günlük" issue; first line is the title */
+const DIARY='Günlük';
+$('#entries').innerHTML='<p class="hand">sayfalar yükleniyor...</p>';
+ghC(DIARY).then(cs=>{const es=(Array.isArray(cs)?cs:[]).filter(c=>c.user&&c.user.login===OWNER).reverse().map(c=>{
+  const ls=String(c.body||'').replace(/\r/g,'').split('\n'),i=ls.findIndex(l=>l.trim());if(i<0)return null;
+  return {t:ls[i].replace(/^[#*_>\s]+|[*_]+$/g,'').trim(),b:ls.slice(i+1).join('\n').trim(),d:new Date(c.created_at).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})}}).filter(Boolean);
+ $('#entries').innerHTML=es.map(e=>`<article class="page"><time>${esc(e.d)}</time><h3>${esc(e.t)}</h3>${e.b.split(/\n\s*\n/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('')}</article>`).join('')||'<p class="hand">ilk sayfa seni bekliyor...</p>'});
+$('#dwBtn').addEventListener('click',()=>{const box=$('#dwIn'),open=box.hidden;box.hidden=!open;$('#dwBtn').setAttribute('aria-expanded',open);if(open&&!box.dataset.on){box.dataset.on=1;utt($('#dwBox'),DIARY,'günlük')}});
 }
 </script>
 <script>
