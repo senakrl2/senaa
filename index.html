@@ -146,6 +146,11 @@ html.lock{overflow:hidden}
 .tws{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .tws svg{position:absolute;opacity:.5}
 @media(prefers-reduced-motion:no-preference){.tws svg{animation:tw 3.2s ease-in-out infinite}@keyframes tw{0%,100%{opacity:.1;transform:scale(.5) rotate(0)}50%{opacity:.95;transform:scale(1) rotate(25deg)}}}
+.cm{background:none;border:0;padding:0;min-height:44px;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--rose);cursor:pointer}
+.cm:hover{background:none}.cm:hover svg{transform:rotate(-6deg) scale(1.06)}.cm svg{transition:transform .2s}
+.cm .hand{font-size:19px;margin:0}
+.cmbox{margin-top:28px;background:#ffffffb3;border-radius:18px;padding:24px}
+.cmbox .note{margin:4px 0 12px}
 </style>
 </head>
 <body>
@@ -191,8 +196,13 @@ html.lock{overflow:hidden}
 </div></section>
 
 <section class="band books" id="kitaplar"><div class="w">
- <div class="sh"><span class="hand">altını çizdiğim satırlar</span><h2>Sayfalar arasında</h2><svg viewBox="0 0 70 70" aria-hidden="true"><path class="ln" d="M8 18c10-4 19-3 27 3v38c-8-6-17-7-27-3zM62 18c-10-4-19-3-27 3v38c8-6 17-7 27-3z"/><path class="ln" d="M14 28c5-1 10 0 14 2M14 36c5-1 10 0 14 2"/></svg></div>
+ <div class="sh"><span class="hand">altını çizdiğim satırlar</span><h2>Sayfalar arasında</h2><button type="button" class="cm" id="cmBtn" aria-expanded="false" aria-controls="yorumlar"><svg viewBox="0 0 70 70" aria-hidden="true"><path class="ln" d="M8 18c10-4 19-3 27 3v38c-8-6-17-7-27-3zM62 18c-10-4-19-3-27 3v38c8-6 17-7 27-3z"/><path class="ln" d="M14 28c5-1 10 0 14 2M14 36c5-1 10 0 14 2"/></svg><span class="hand">yorum yaz</span></button></div>
  <div class="shelf" id="shelf"></div>
+ <div class="cmbox" id="yorumlar" hidden>
+  <h3>Yorumlar</h3>
+  <p class="note">Kitaplar ve alıntılar hakkında düşüncelerini yaz. Yorum yazmak için GitHub hesabıyla giriş yapman gerekiyor.</p>
+  <div id="cmIn"></div>
+ </div>
 </div></section>
 
 <section class="band music" id="muzik"><div class="w mgrid">
@@ -299,6 +309,10 @@ $('#board').addEventListener('click',e=>{const b=e.target.closest('.im');if(!b)r
 $('#reset').onclick=()=>{mine={};store.set('dunya-pins',mine);renderBoard()};
 $('#toonBtn').addEventListener('click',()=>pick(d=>{const b=$('#toonBtn');b.innerHTML=`<img alt="Karikatür" src="${esc(d)}">`}));
 
+$('#cmBtn').addEventListener('click',()=>{const box=$('#yorumlar'),b=$('#cmBtn'),open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',open);
+ if(open&&!box.dataset.on){box.dataset.on=1;const s=document.createElement('script');s.src='https://utteranc.es/client.js';s.async=true;s.crossOrigin='anonymous';
+  for(const [k,v] of Object.entries({repo:'senakrl2/senaa','issue-term':'Sayfalar arasında: yorumlar',label:'yorum',theme:'github-light'}))s.setAttribute(k,v);$('#cmIn').append(s)}
+ if(open)box.scrollIntoView({behavior:'smooth',block:'start'})});
 /* books */
 const books=[['Aşk ve Gurur','Jane Austen','#fae6ea','Benim gerçekten sevdiğim insanlar azdır, beğendiklerimse büsbütün az. Dünyayı görüp tanıdıkça hoşnutsuzluğum artıyor.'],['Tozlu Pembe III','Laresima','#ece5f7','O an bir şeyi daha öğrendim. İnsan geçmişi unuttuğunda değil, unutmak istediği o geçmişe gülerek bakmayı öğrendiği zaman iyileşiyordu.'],['Şeker Portakalı','José Mauro de Vasconcelos','#fae5db','Emin olma duygusunu çok özledim. Nereye elimi atsam hep şüphe.'],['Alacakaranlık','Stephenie Meyer','#e3eddf','İyi olmaya çalışmaktan vazgeçtim, şimdi ne yapmak istiyorsam onu yapacağım, her şey olacağına varır.']];
 $('#shelf').innerHTML=books.map(([t,a,c,q])=>`<figure class="book" style="margin:0"><div class="cv" style="background:${c};background-image:linear-gradient(160deg,${c},#ffffff66)"><b>${esc(t)}</b><small>${esc(a)}</small></div><blockquote>${esc(q)}</blockquote></figure>`).join('');
