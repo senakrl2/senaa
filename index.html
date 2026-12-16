@@ -310,7 +310,7 @@ const spId=u=>{const m=String(u).match(/(track|album)[/:]([A-Za-z0-9]{22})/);ret
 const sp={ctl:null,failed:false,pending:-1};
 const msg=(i,txt)=>{const [t,a]=tracks[i],q=encodeURIComponent(a+' '+t),id=spId(tracks[i][3]);
  $('#yt').innerHTML=`<p class="note">${txt} <a href="${id?'https://open.spotify.com/'+id.replace(':','/'):'https://open.spotify.com/search/'+q}" target="_blank" rel="noopener">Spotify'da aç</a></p>`};
-const play=i=>{
+const playSp=i=>{
  if(i<0){sp.ctl&&sp.ctl.pause();$('#yt').innerHTML='';return}
  const id=spId(tracks[i][3]),s=+tracks[i][4]||0;
  if(!id){$('#spot').classList.remove('on');msg(i,'Bu şarkının Spotify bağlantısı henüz eklenmedi.');return}
@@ -325,6 +325,18 @@ window.onSpotifyIframeApiReady=API=>{API.createController($('#spotEl'),{width:'1
  if(sp.pending>=0&&sp.pending===on)play(on)})};
 {const sc=document.createElement('script');sc.src='https://open.spotify.com/embed/iframe-api/v1';sc.async=true;sc.onerror=()=>{sp.failed=true};document.body.append(sc)}
 setTimeout(()=>{if(!sp.ctl){sp.failed=true;if(on>=0&&spId(tracks[on][3]))msg(on,'Oynatıcı burada açılamadı.')}},8000);
+/* one-click playback: 30-second Apple Music previews, looked up when the page opens; Spotify stays as the fallback */
+const norm=s=>String(s).toLocaleLowerCase('tr').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'').replace(/(.)\1+/g,'$1');
+const prev=[],aud=new Audio();aud.preload='auto';
+tracks.forEach(([t,a],i)=>{const cb='itc'+i,key=norm(t),art=norm(a);
+ window[cb]=r=>{const hit=((r&&r.results)||[]).find(x=>x.previewUrl&&norm(x.artistName).includes(art)&&norm(x.trackName).includes(key));if(hit)prev[i]=hit.previewUrl;delete window[cb]};
+ const sc=document.createElement('script');sc.src='https://itunes.apple.com/search?'+new URLSearchParams({term:a+' '+t,country:'tr',media:'music',entity:'song',limit:'15',callback:cb});document.body.append(sc)});
+const play=i=>{
+ if(i<0){aud.pause();playSp(-1);return}
+ if(prev[i]){sp.ctl&&sp.ctl.pause();$('#spot').classList.remove('on');aud.src=prev[i];aud.play().catch(()=>playSp(i));
+  const id=spId(tracks[i][3]);$('#yt').innerHTML=`<p class="note">Şarkının 30 saniyelik bölümü çalıyor.${id?` <a href="https://open.spotify.com/${id.replace(':','/')}" target="_blank" rel="noopener">Tamamını Spotify'da dinle</a>`:''}</p>`;return}
+ aud.pause();playSp(i)};
+aud.addEventListener('ended',()=>{on=-1;renderT();$('#yt').innerHTML=''});
 let on=-1;
 const renderT=()=>{$('#tracks').innerHTML=tracks.map(([t,a,n],i)=>`<div class="trk${i===on?' on':''}"><button data-i="${i}" aria-label="${esc(t)} ${i===on?'durdur':'seç'}">${i===on?'❚❚':'▶'}</button><div><b>${esc(t)}</b><small>${esc(a)}</small><span class="hand">${esc(n)}</span></div></div>`).join('');$('#rec').classList.toggle('paused',on<0)};
 renderT();
