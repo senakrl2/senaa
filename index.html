@@ -305,18 +305,18 @@ $('#shelf').innerHTML=books.map(([t,a,c,q])=>`<figure class="book" style="margin
 
 /* music */
 /* [şarkı, sanatçı, not, Spotify şarkı bağlantısı, nakaratın başladığı saniye, bittiği saniye] */
-const tracks=[['Ağlama Ben Ağlarım','Canozan','','',0,0],['Takdir-i İlahi','Oğuzhan Koç','','',0,0],['Ta Uzak Yollardan','Nilüfer','','',0,0]];
-const spId=u=>(String(u).match(/track[/:]([A-Za-z0-9]{22})/)||[])[1];
+const tracks=[['Ağlama Ben Ağlarım','Canozan','','https://open.spotify.com/album/5HOxSvStNEl33ZxdriT1I7',0,0],['Takdir-i İlahi','Oğuzhan Koç','','https://open.spotify.com/track/5DtRoFFNian2XZlxRWorpF',0,0],['Ta Uzak Yollardan','Nilüfer','','https://open.spotify.com/track/4Q8RkSigphYoi9lFm5nFBW',0,0]];
+const spId=u=>{const m=String(u).match(/(track|album)[/:]([A-Za-z0-9]{22})/);return m?m[1]+':'+m[2]:''};
 const sp={ctl:null,failed:false,pending:-1};
 const msg=(i,txt)=>{const [t,a]=tracks[i],q=encodeURIComponent(a+' '+t),id=spId(tracks[i][3]);
- $('#yt').innerHTML=`<p class="note">${txt} <a href="${id?'https://open.spotify.com/track/'+id:'https://open.spotify.com/search/'+q}" target="_blank" rel="noopener">Spotify'da aç</a></p>`};
+ $('#yt').innerHTML=`<p class="note">${txt} <a href="${id?'https://open.spotify.com/'+id.replace(':','/'):'https://open.spotify.com/search/'+q}" target="_blank" rel="noopener">Spotify'da aç</a></p>`};
 const play=i=>{
  if(i<0){sp.ctl&&sp.ctl.pause();$('#yt').innerHTML='';return}
  const id=spId(tracks[i][3]),s=+tracks[i][4]||0;
  if(!id){$('#spot').classList.remove('on');msg(i,'Bu şarkının Spotify bağlantısı henüz eklenmedi.');return}
  if(!sp.ctl){if(sp.failed){msg(i,'Oynatıcı burada açılamadı.')}else{sp.pending=i;msg(i,'Oynatıcı hazırlanıyor...')}return}
  $('#yt').innerHTML='';$('#spot').classList.add('on');
- sp.ctl.loadUri('spotify:track:'+id,false,s);sp.ctl.play();
+ sp.ctl.loadUri('spotify:'+id,false,s);sp.ctl.play();setTimeout(()=>{on===i&&sp.ctl.play()},700);
  if(s)setTimeout(()=>sp.ctl.seek(s),900)};
 window.onSpotifyIframeApiReady=API=>{API.createController($('#spotEl'),{width:'100%',height:152},c=>{sp.ctl=c;
  c.addListener('playback_update',e=>{const d=e.data||{};if(on<0)return;const end=+tracks[on][5];
